@@ -1,0 +1,12 @@
+opencv-python
+numpy
+faiss-cpu
+onnxruntime
+torch
+torchvision
+fastapi
+uvicorn
+jinja2
+python-multipart
+Pillow
+ultralytics

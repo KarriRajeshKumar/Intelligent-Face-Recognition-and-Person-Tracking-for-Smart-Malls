@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-title">
+  <h1>🎬 Video Recognition</h1>
+  <p>Upload a video and watch real-time face identification.</p>
+</div>
+
+<div class="video-wrap">
+  
+  <!-- Upload Card -->
+  <div class="card upload-box">
+    <h2>Upload Video</h2>
+
+    <form action="/recognize/video" method="post" enctype="multipart/form-data">
+      <label class="upload-input">
+        <input type="file" name="video" accept="video/*" required>
+        <span>📁 Choose Video</span>
+      </label>
+      <button class="btn-primary">Process</button>
+    </form>
+
+    {% if token is defined %}
+    <p class="status success">✅ Uploaded — Processing…</p>
+    {% endif %}
+  </div>
+
+  <!-- Preview -->
+  <div class="card preview-box">
+    <h2>Preview</h2>
+
+    {% if token is defined %}
+      <img src="/stream/video/{{ token }}" class="preview-video" id="video-stream">
+      <button id="stop-video-btn" class="btn-danger stop-btn">⏹ Stop</button>
+    {% else %}
+      <div class="empty-state">
+        <p>🎬 Upload a video to preview here.</p>
+      </div>
+    {% endif %}
+
+  </div>
+
+</div>
+
+{% if token is defined %}
+<script>
+let active = true;
+const view = document.getElementById("video-stream");
+const btn = document.getElementById("stop-video-btn");
+
+btn.onclick = () => {
+  active = !active;
+  if(active){
+    view.src = "/stream/video/{{ token }}?t=" + Date.now();
+    btn.textContent = "⏹ Stop";
+    btn.className = "btn-danger stop-btn";
+  } else {
+    view.src = "";
+    btn.textContent = "▶ Resume";
+    btn.className = "btn-primary stop-btn";
+  }
+};
+</script>
+{% endif %}
+
+{% endblock %}

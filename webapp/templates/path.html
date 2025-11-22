@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🗺️ Movement Path Lookup</h1>
+  <p class="page-description">Track the camera-to-camera movement of any person using their ID.</p>
+</div>
+
+<div class="split-layout path-layout">
+
+  <!-- Lookup Panel -->
+  <div class="path-lookup-section">
+    <div class="card path-lookup-card">
+
+      <div class="card-header">
+        <div class="card-icon-large">🔍</div>
+        <h2>Lookup Path</h2>
+      </div>
+
+      <form action="/path" method="post" class="path-lookup-form" style="padding: 25px;">
+        <div class="form-group">
+          <label>Person ID</label>
+          <input type="text" name="person_id" placeholder="Enter Person ID" required class="path-input" />
+        </div>
+        <button type="submit" class="btn-primary btn-full">Lookup Path</button>
+      </form>
+
+      {% if lookup_id is defined %}
+      <div class="notice info" style="margin-top: 0;">
+        <strong>Viewing Path for:</strong> {{ lookup_id }}
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+  <!-- Visualization Panel -->
+  <div class="path-visualization-section">
+    <div class="card path-visualization-card">
+      <div class="card-header">
+        <div class="card-icon-large">📊</div>
+        <h2>Visualization</h2>
+      </div>
+
+      {% if sequence is defined %}
+        {% if sequence %}
+          <div class="path-visualization-large" style="padding: 30px;">
+            <div class="path-container-large">
+              {% for camera in sequence %}
+                <div class="path-node-large elevated-node">
+                  <div class="path-node-icon-large">📹</div>
+                  <div class="path-node-label-large">{{ camera }}</div>
+                </div>
+                {% if not loop.last %}
+                  <div class="path-arrow-large">→</div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+
+          <div class="path-stats highlight-stats">
+            <div class="path-stat-item"><span>📹</span><div><strong>Total Cameras</strong><br>{{ sequence|length }}</div></div>
+            <div class="path-stat-item"><span>🎯</span><div><strong>First</strong><br>{{ sequence[0] }}</div></div>
+            <div class="path-stat-item"><span>🏁</span><div><strong>Last</strong><br>{{ sequence[-1] }}</div></div>
+          </div>
+
+        {% else %}
+          <div class="notice error">
+            <strong>No Movement Data</strong><br>Person {{ lookup_id }} has no recorded camera path.
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="empty-path" style="padding: 50px; text-align: center;">
+          <h3>🗺️ Awaiting Input</h3>
+          <p>Enter a Person ID to visualize the movement path.</p>
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+
+</div>
+
+<div class="action-buttons">
+  <a href="/logs"><button class="btn-outline">📋 Logs</button></a>
+  <a href="/recognize"><button class="btn-outline">🔍 Recognize</button></a>
+</div>
+
+{% endblock %}

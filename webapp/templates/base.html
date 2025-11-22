@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>{{ title if title else 'AI Facial Recognition System' }}</title>
+    <link rel="stylesheet" href="/static/style.css?v={{ timestamp if timestamp is defined else '2.0' }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <a href="/" class="brand" aria-label="Intelligent Face recognition and Person tracking in Smart malls home">
+                <div class="brand-logo">IF</div>
+                <div class="brand-text">
+                    <span class="brand-title">Intelligent Face Recognition</span>
+                    <span class="brand-subtitle">Person Tracking in Smart Malls</span>
+                </div>
+            </a>
+            <nav>
+                <a href="/" class="nav-link">🏠 Dashboard</a>
+                <a href="/register" class="nav-link">➕ Register</a>
+                <a href="/recognize" class="nav-link">🔍 Recognize</a>
+                <a href="/logs" class="nav-link">📋 Logs</a>
+                <a href="/path" class="nav-link">🗺️ Path</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <div class="footer-content">
+            <p class="muted">AI Facial Recognition & Real-Time Person Tracking System</p>
+            <p class="muted">Powered by YOLO, ArcFace & FAISS</p>
+            <form action="/reset" method="post" onsubmit="return confirm('⚠️ Are you sure you want to reset all data? This action cannot be undone!')">
+                <button type="submit" class="danger">🗑️ Reset System Data</button>
+            </form>
+        </div>
+    </footer>
+    <script>
+        // Highlight active navigation link
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath || 
+                    (currentPath.startsWith(link.getAttribute('href')) && link.getAttribute('href') !== '/')) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

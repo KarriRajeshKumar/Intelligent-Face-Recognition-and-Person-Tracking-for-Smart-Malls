@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero logs-hero">
+  <div class="hero-copy">
+    <span class="hero-eyebrow">Command Center</span>
+    <h1>Activity Intelligence Dashboard</h1>
+    <p class="hero-summary">Monitor live recognition events, understand how visitors move through the mall, and jump into any person’s detailed timeline with one click.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">Real-time insights</span>
+      <span class="hero-badge">Cross-camera tracking</span>
+      <span class="hero-badge">Audit ready</span>
+    </div>
+  </div>
+  <div class="hero-visual logs-visual">
+    <div class="logs-radar">
+      <div class="radar-pulse"></div>
+      <div class="radar-grid"></div>
+      <div class="radar-indicator">
+        <span class="indicator-label">Active visitors</span>
+        <strong>{{ persons|length if persons else 0 }}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if persons %}
+  <section class="logs-overview">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Active Recognition Streams</h2>
+        <p class="section-subtitle">Select a person ID to open their detailed recognition history, camera transitions, and session timeline.</p>
+      </div>
+      <div class="section-meta">
+        <span class="meta-pill">{{ persons|length }} tracked persons</span>
+        <a href="/path" class="link-pill">🗺️ View movement paths</a>
+      </div>
+    </div>
+
+    <div class="logs-grid">
+      {% for pid in persons %}
+        <article class="logs-card" onclick="window.location.href='/logs/{{ pid }}'" tabindex="0" role="button" aria-pressed="false">
+          <header class="logs-card-header">
+            <div class="avatar-circle">{{ (pid|string)[:2]|upper }}</div>
+            <div>
+              <h3>Person {{ pid }}</h3>
+              <p class="card-subtitle">Tap for full timeline</p>
+            </div>
+          </header>
+          <div class="logs-card-body">
+            <div class="card-stat">
+              <span class="stat-icon">📹</span>
+              <span>Camera sessions</span>
+            </div>
+            <div class="card-action">Open log →</div>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="logs-help">
+    <div class="info-callout">
+      <h3><span>🧭</span>How to use activity logs</h3>
+      <ul>
+        <li>Each card represents an individual tracked by the system. Click to drill into their recognition history.</li>
+        <li>Use the movement path view to understand how visitors flow between entrances, concourses, and stores.</li>
+        <li>Check the timeline status badges to verify whether a visitor is still active on a camera.</li>
+      </ul>
+    </div>
+    <div class="info-callout">
+      <h3><span>🔐</span>Compliance reminders</h3>
+      <ul>
+        <li>Only authorised operators should access detailed person timelines.</li>
+        <li>Confirm consent and retention policies before exporting logs.</li>
+        <li>Use the reset control in the footer to purge sensitive data when required.</li>
+      </ul>
+    </div>
+  </section>
+{% else %}
+  <section class="empty-state enhanced-empty">
+    <div class="empty-visual">
+      <div class="placeholder-icon">📭</div>
+    </div>
+    <div class="empty-copy">
+      <h2>No activity logs yet</h2>
+      <p>The system will build recognition timelines as soon as registered visitors are detected across your mall cameras.</p>
+      <div class="empty-actions">
+        <a href="/recognize"><button class="btn-primary btn-large">🔍 Start recognition</button></a>
+        <a href="/register"><button class="btn-outline btn-large">➕ Register person</button></a>
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% endblock %}

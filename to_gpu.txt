@@ -1,0 +1,182 @@
+
+## ⚙️ 1️⃣ Check CUDA + PyTorch GPU Setup
+
+First, confirm you have:
+
+* An **NVIDIA RTX GPU** (e.g., RTX 3050/3060/4060/4090)
+* Installed the **latest NVIDIA drivers**
+* Installed **CUDA Toolkit** (e.g., 12.1 or 12.2)
+* Installed **cuDNN** (compatible with your CUDA version)
+
+Then, in Python:
+
+```bash
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+✅ Output should be something like:
+
+```
+True NVIDIA GeForce RTX 3060
+```
+
+If it says `False`, your PyTorch is CPU-only — reinstall it properly using below.
+
+---
+
+## ⚙️ 2️⃣ Install GPU-Compatible PyTorch
+
+Run this (depending on CUDA version):
+
+### For CUDA 12.1 (latest cards, e.g. RTX 40xx)
+
+```bash
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+```
+
+### For CUDA 11.8 (older drivers)
+
+```bash
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118
+```
+
+Then verify again:
+
+```python
+import torch
+print(torch.cuda.is_available())   # True
+print(torch.cuda.get_device_name(0))
+```
+
+---
+
+## ⚙️ 3️⃣ Modify Your Code to Use GPU
+
+### 🔹 In `arcface_embedder.py`
+
+Locate where your model is loaded — typically:
+
+```python
+self.model = torch.jit.load("models/arcface_model.pt")
+```
+
+or
+
+```python
+self.model = torch.load("models/arcface_model.pth", map_location="cpu")
+```
+
+Change it to:
+
+```python
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+self.model = torch.load("models/arcface_model.pth", map_location=device)
+self.model.to(device)
+self.model.eval()
+```
+
+When running inference:
+
+```python
+with torch.no_grad():
+    input_tensor = input_tensor.to(device)
+    emb = self.model(input_tensor)
+```
+
+✅ This ensures the model runs on **GPU**.
+
+---
+
+### 🔹 In `yolo_detector.py`
+
+If you are using **Ultralytics YOLOv8 or YOLOv5**, it’s very simple:
+
+```python
+from ultralytics import YOLO
+
+self.model = YOLO("yolov8n-face.pt")
+self.model.to("cuda")
+```
+
+Or, if using older **torch Hub** YOLO:
+
+```python
+self.model = torch.hub.load('ultralytics/yolov5', 'custom', path='face_yolo.pt')
+self.model.to("cuda")
+```
+
+---
+
+## ⚙️ 4️⃣ Optimize FAISS for GPU (optional)
+
+FAISS also has a **GPU version**:
+
+```bash
+pip install faiss-gpu
+```
+
+Then in your `faiss_index.py`:
+
+```python
+import faiss
+
+if faiss.get_num_gpus() > 0:
+    res = faiss.StandardGpuResources()
+    cpu_index = faiss.IndexFlatL2(d)
+    self.index = faiss.index_cpu_to_gpu(res, 0, cpu_index)
+else:
+    self.index = faiss.IndexFlatL2(d)
+```
+
+This will move your FAISS index computations to GPU memory.
+
+---
+
+## ⚙️ 5️⃣ Verification of GPU Utilization
+
+While running your project, open another terminal and check:
+
+```bash
+nvidia-smi
+```
+
+You should see:
+
+* `python` listed as a process using the GPU
+* Memory usage (e.g., 1500MB–3000MB depending on model size)
+
+---
+
+## ⚡ Performance Boost Summary
+
+| Component           | CPU Time         | GPU Time (RTX 3060) | Speedup        |
+| ------------------- | ---------------- | ------------------- | -------------- |
+| YOLO Face Detection | ~120–250ms/frame | ~10–20ms/frame      | 🔥 10x faster  |
+| ArcFace Embedding   | ~80–100ms/face   | ~5–10ms/face        | ⚡ 8–10x faster |
+| FAISS Search        | ~2–5ms           | ~0.5–1ms            | ⚡ 5x faster    |
+
+---
+
+## 🧩 6️⃣ Optional: Enable Mixed Precision (FP16)
+
+If you want even faster inference:
+
+```python
+with torch.cuda.amp.autocast():
+    emb = self.model(input_tensor)
+```
+
+This reduces precision slightly but doubles speed on RTX GPUs.
+
+---
+
+## ✅ Summary of Changes
+
+| File                        | Change                            |
+| --------------------------- | --------------------------------- |
+| `arcface_embedder.py`       | Move model + tensors to CUDA      |
+| `yolo_detector.py`          | Move YOLO model to CUDA           |
+| `faiss_index.py` (optional) | Use `faiss-gpu` version           |
+| Requirements                | Install GPU PyTorch + `faiss-gpu` |
+
+---

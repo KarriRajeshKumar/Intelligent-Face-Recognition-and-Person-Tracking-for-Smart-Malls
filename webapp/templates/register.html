@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>➕ Register New Person</h1>
+  <p class="page-description">Upload photos or use your webcam to register a person in the system.</p>
+</div>
+
+<div class="split-layout register-layout">
+  <div class="register-section">
+    <div class="card register-card">
+      <div class="card-header">
+        <div class="card-icon-large">📤</div>
+        <h2>Upload Photos</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-description">Upload 1-3 clear face images from your device. Supported formats: JPG, PNG</p>
+        <form action="/register" method="post" enctype="multipart/form-data" class="register-form">
+          <div class="form-group">
+            <label>Select face images</label>
+            <div class="file-upload-wrapper">
+              <input type="file" name="photos" multiple accept="image/*" required id="file-input" />
+              <label for="file-input" class="file-upload-label">
+                <span class="upload-icon">📁</span>
+                <span class="upload-text">Choose Files</span>
+              </label>
+            </div>
+            <span class="form-hint">Select 1-3 images for best results</span>
+          </div>
+          <button type="submit" class="btn-primary btn-full">📤 Upload & Register</button>
+        </form>
+        <div class="card-info">
+          <p><strong>💡 Tip:</strong> Use clear, well-lit photos with faces clearly visible for better recognition accuracy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="register-section">
+    <div class="card register-card">
+      <div class="card-header">
+        <div class="card-icon-large">📷</div>
+        <h2>Use Camera</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-description">Capture photos directly using your webcam. A camera window will open automatically.</p>
+        <form action="/register/camera" method="post" class="register-form">
+          <div class="form-group">
+            <label>Camera Instructions</label>
+            <div class="instructions-inline">
+              <p>• Position your face within the detection box</p>
+              <p>• Press <kbd>'c'</kbd> to capture a photo</p>
+              <p>• Press <kbd>'q'</kbd> to finish and close</p>
+            </div>
+          </div>
+          <button type="submit" class="btn-secondary btn-full">🎥 Start Camera</button>
+        </form>
+        <div class="card-info">
+          <p><strong>💡 Tip:</strong> Ensure good lighting and keep your face centered in the frame for optimal results.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if person_id is defined %}
+  <div class="notice success-notice">
+    <div class="notice-icon-large">✅</div>
+    <div class="notice-content">
+      <h3>Registration Successful!</h3>
+      <div class="success-details">
+        <div class="detail-item">
+          <strong>Person ID:</strong>
+          <span class="person-id">{{ person_id }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Images:</strong>
+          <span>{{ saved }} image(s)</span>
+        </div>
+      </div>
+      <div class="success-actions">
+        <a href="/recognize"><button class="btn-primary">🔍 Test Recognition</button></a>
+        <a href="/register"><button class="btn-outline">➕ Register Another</button></a>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  // File input styling
+  document.getElementById('file-input')?.addEventListener('change', function(e) {
+    const files = e.target.files;
+    if (files.length > 0) {
+      const label = document.querySelector('.file-upload-label .upload-text');
+      label.textContent = `${files.length} file(s) selected`;
+    }
+  });
+</script>
+
+{% endblock %}

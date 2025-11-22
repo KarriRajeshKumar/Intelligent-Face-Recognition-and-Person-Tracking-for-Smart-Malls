@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+  <h1>🎥 Live Recognition</h1>
+  <p class="page-description">Real-time automated face recognition using your webcam feed.</p>
+</div>
+
+<div class="live-wrapper">
+  <div class="live-card">
+
+    <!-- Live Status Bar -->
+    <div class="live-topbar">
+      <span class="pulse-dot"></span>
+      <span class="live-label">Live Stream Running</span>
+    </div>
+
+    <!-- Video Stream -->
+    <div class="live-video-frame">
+      <img src="/stream/live" id="live-stream" alt="Live Stream Feed">
+
+      <div class="overlay-info">
+        <span>👁 Face Detection Enabled</span>
+        <span>🔍 Recognition Active</span>
+      </div>
+
+      <button id="toggle-stream" class="toggle-btn">⏹ Stop</button>
+    </div>
+
+    <!-- Recognition Indicator Key -->
+    <div class="legend">
+      <div><span class="legend-box green"></span>Recognized Person</div>
+      <div><span class="legend-box red"></span>Unknown Person</div>
+      <div><span class="legend-box gray"></span>No Faces Detected</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="live-info-section">
+
+  <h3>How Real-Time Recognition Works</h3>
+  <p class="live-info-desc">
+    Each video frame is scanned to detect faces, extract facial embeddings, and compare them with registered users, providing instant recognition results and automatic logging.
+  </p>
+
+  <div class="live-features-grid">
+
+    <div class="live-feature">
+      <span class="live-feature-icon">⚡</span>
+      <strong>Continuous Frame Processing</strong>
+      <p>Faces are scanned from every single frame for consistent tracking.</p>
+    </div>
+
+    <div class="live-feature">
+      <span class="live-feature-icon">🎯</span>
+      <strong>Identity Matching</strong>
+      <p>Facial embeddings are matched against your database in real time.</p>
+    </div>
+
+    <div class="live-feature">
+      <span class="live-feature-icon">📊</span>
+      <strong>Similarity Confidence Score</strong>
+      <p>Higher similarity score = stronger match accuracy.</p>
+    </div>
+
+    <div class="live-feature">
+      <span class="live-feature-icon">📝</span>
+      <strong>Automatic Logging</strong>
+      <p>All recognition events are recorded and viewable in the Logs section.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- Navigation -->
+<div class="action-buttons">
+  <a href="/recognize" class="btn-outline">← Back</a>
+  <a href="/logs" class="btn-outline">📋 View Logs</a>
+</div>
+
+<script>
+  let active = true;
+  const stream = document.getElementById("live-stream");
+  const btn = document.getElementById("toggle-stream");
+
+  btn.onclick = () => {
+    active = !active;
+    if (!active) {
+      stream.src = "";
+      btn.textContent = "▶ Start";
+      btn.classList.add("resume");
+    } else {
+      stream.src = "/stream/live?t=" + Date.now();
+      btn.textContent = "⏹ Stop";
+      btn.classList.remove("resume");
+    }
+  };
+</script>
+
+{% endblock %}

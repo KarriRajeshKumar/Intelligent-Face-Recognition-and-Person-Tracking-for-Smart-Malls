@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-hero log-detail-hero">
+  <div class="hero-copy">
+    <span class="hero-eyebrow">Person Overview</span>
+    <h1>Recognition dossier for Person {{ person_id }}</h1>
+    <p class="hero-summary">Investigate movement history, verify camera coverage, and assess timeline completeness for this visitor.</p>
+    <div class="hero-badges">
+      <span class="hero-badge">Live tracking</span>
+      <span class="hero-badge">Session analytics</span>
+      <span class="hero-badge">Compliance ready</span>
+    </div>
+  </div>
+  <div class="hero-visual detail-visual">
+    <div class="person-glow">
+      <span class="person-id">{{ person_id }}</span>
+    </div>
+    <div class="detail-metrics">
+      <div>
+        <span class="metric-label">Sessions</span>
+        <strong>{{ entries|length }}</strong>
+      </div>
+      <div>
+        <span class="metric-label">Cameras</span>
+        <strong>{{ sequence|length }}</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-stats">
+  <article class="detail-card">
+    <h3><span>📹</span>Coverage summary</h3>
+    <p>Across {{ sequence|length }} unique camera locations, this visitor has generated {{ entries|length }} recognition sessions.</p>
+    <p class="muted">Use this snapshot to confirm whether surveillance objectives have been met.</p>
+  </article>
+  <article class="detail-card">
+    <h3><span>📝</span>Operator guidance</h3>
+    <ul>
+      <li>Validate session timestamps against access-control or POS systems when investigating incidents.</li>
+      <li>Flag unusually long active sessions for manual review in case of camera hand-off issues.</li>
+      <li>Export logs responsibly and comply with mall privacy requirements.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="movement-path">
+  <header class="section-header">
+    <div>
+      <h2 class="section-title">Movement path</h2>
+      <p class="section-subtitle">Sequence of cameras visited by Person {{ person_id }} during the selected timeframe.</p>
+    </div>
+  </header>
+
+  {% if sequence %}
+    <div class="path-timeline">
+      {% for camera in sequence %}
+        <div class="path-step">
+          <div class="step-marker">{{ loop.index }}</div>
+          <div class="step-body">
+            <span class="step-label">{{ camera }}</span>
+            {% if not loop.last %}
+              <span class="step-connector">Traversed</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-panel">
+      <span class="empty-icon">⚠️</span>
+      <div>
+        <h3>No movement data</h3>
+        <p>This visitor has not transitioned between cameras yet or logs have been cleared.</p>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<section class="activity-timeline">
+  <header class="section-header">
+    <div>
+      <h2 class="section-title">Session timeline</h2>
+      <p class="section-subtitle">Chronological list of every camera encounter including current live sessions.</p>
+    </div>
+    <div class="section-meta">
+      <span class="meta-pill">{{ entries|length }} sessions logged</span>
+      <a href="/logs" class="link-pill">← Back to all logs</a>
+    </div>
+  </header>
+
+  {% if entries %}
+    <div class="timeline-list">
+      {% for e in entries %}
+        <article class="timeline-row">
+          <div class="timeline-index">{{ loop.index }}</div>
+          <div class="timeline-main">
+            <h3>{{ e.get('camera', 'Unknown') }}</h3>
+            <div class="timeline-times">
+              <div>
+                <span class="time-label">Entry</span>
+                <span class="time-value">{{ e.get('entry_time', '-') }}</span>
+              </div>
+              <div>
+                <span class="time-label">Exit</span>
+                <span class="time-value">{{ e.get('exit_time', '-') }}</span>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-status">
+            {% if e.get('entry_time') and e.get('exit_time') %}
+              <span class="status-chip completed">✓ Completed</span>
+            {% elif e.get('entry_time') %}
+              <span class="status-chip active">⏳ Active session</span>
+            {% else %}
+              <span class="status-chip pending">– Awaiting data</span>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-panel">
+      <span class="empty-icon">📭</span>
+      <div>
+        <h3>No activity entries</h3>
+        <p>No recognition events have been captured for this visitor yet.</p>
+      </div>
+    </div>
+  {% endif %}
+</section>
+
+<footer class="detail-footer">
+  <a href="/path" class="btn-outline">🗺️ Lookup another path</a>
+  <a href="/logs" class="btn-primary">← Return to overview</a>
+</footer>
+
+{% endblock %}

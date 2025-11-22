@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>🔍 Face Recognition</h1>
+  <p class="page-description">Identify registered persons from uploaded images, live webcam feed, or video files.</p>
+</div>
+
+<div class="recognize-grid">
+  <div class="recognize-section">
+    <div class="card recognize-card">
+      <div class="card-header">
+        <div class="card-icon-large">📷</div>
+        <div class="card-title-wrapper">
+          <h2>Upload Image</h2>
+          <span class="card-badge">Quick</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-description">Upload an image to recognize faces. The system will detect and identify registered persons instantly.</p>
+        <form action="/recognize" method="post" enctype="multipart/form-data" class="recognize-form">
+          <div class="file-upload-wrapper">
+            <input type="file" name="photo" accept="image/*" required id="recognize-file-input" />
+            <label for="recognize-file-input" class="file-upload-label">
+              <span class="upload-icon">📁</span>
+              <span class="upload-text">Choose Image</span>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary btn-full">🔍 Recognize Face</button>
+        </form>
+        {% if result_text is defined %}
+          <div class="recognition-result">
+            <div class="result-icon-wrapper">
+              <span class="result-icon-large">{% if 'Match' in result_text %}✅{% elif 'Unknown' in result_text %}❌{% else %}ℹ️{% endif %}</span>
+            </div>
+            <p class="result-text {% if 'Match' in result_text %}result-success{% elif 'Unknown' in result_text %}result-error{% else %}result-info{% endif %}">
+              {{ result_text }}
+            </p>
+            {% if person_id is defined and score is defined %}
+              <div class="result-details">
+                <div class="result-detail-item">
+                  <span class="detail-label">Person ID:</span>
+                  <span class="detail-value">{{ person_id }}</span>
+                </div>
+                <div class="result-detail-item">
+                  <span class="detail-label">Confidence:</span>
+                  <span class="detail-value">{{ "%.2f"|format(score) }}</span>
+                </div>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  
+  <div class="recognize-section">
+    <div class="card recognize-card">
+      <div class="card-header">
+        <div class="card-icon-large">🎥</div>
+        <div class="card-title-wrapper">
+          <h2>Live Recognition</h2>
+          <span class="card-badge">Real-time</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-description">Start real-time face recognition using your webcam. The system will continuously detect and identify faces with instant results.</p>
+        <div class="feature-highlights">
+          <div class="feature-highlight">⚡ Real-time detection</div>
+          <div class="feature-highlight">📊 Auto logging</div>
+        </div>
+        <div class="card-actions">
+          <a href="/recognize/live"><button class="btn-secondary btn-full">🎥 Start Live Recognition</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="recognize-section">
+    <div class="card recognize-card">
+      <div class="card-header">
+        <div class="card-icon-large">🎬</div>
+        <div class="card-title-wrapper">
+          <h2>Video Recognition</h2>
+          <span class="card-badge">Batch</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p class="card-description">Upload a video file to recognize faces throughout. The system processes each frame and identifies all registered persons.</p>
+        <div class="feature-highlights">
+          <div class="feature-highlight">🎞️ Frame-by-frame</div>
+          <div class="feature-highlight">📝 Complete log</div>
+        </div>
+        <div class="card-actions">
+          <a href="/recognize/video"><button class="btn-secondary btn-full">🎬 Process Video File</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

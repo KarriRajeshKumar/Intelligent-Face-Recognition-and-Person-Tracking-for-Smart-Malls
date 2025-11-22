@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero-split">
+  <div class="hero-content">
+    <span class="hero-eyebrow">Smart Mall AI Suite</span>
+    <h1>Intelligent Face Recognition and Person Tracking in Smart Malls</h1>
+    <p class="hero-summary">
+      Deliver a safer, more connected retail experience with computer vision that recognises visitors instantly, monitors their journey responsibly, and helps staff respond in real time.
+    </p>
+    <p class="hero-summary">
+      Our platform unifies multi-camera feeds, <strong>YOLO</strong> face detection, <strong>ArcFace</strong> embeddings, and <strong>FAISS</strong> search to give mall operators complete visibility over visitor flow.
+    </p>
+    <div class="hero-actions">
+      <a href="/register"><button class="btn-primary">➕ Register Person</button></a>
+      <a href="/recognize"><button class="btn-secondary">🔍 Start Recognition</button></a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <figure class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=900&h=700&fit=crop" 
+           alt="AI Face Recognition Technology" 
+           class="hero-main-image"
+           onerror="this.style.display='none'">
+      <figcaption class="hero-caption">Advanced AI face recognition technology powered by YOLO, ArcFace, and FAISS.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<div class="stats-section">
+  <h2 class="section-title">System Statistics</h2>
+  <div class="stats">
+    <div class="card stat-card">
+      <div class="card-icon-wrapper">
+        <span class="icon">👥</span>
+      </div>
+      <div class="card-content">
+        <div class="num">{{ registered_count }}</div>
+        <div class="label">Registered Persons</div>
+      </div>
+    </div>
+    <div class="card stat-card">
+      <div class="card-icon-wrapper">
+        <span class="icon">🔢</span>
+      </div>
+      <div class="card-content">
+        <div class="num">{{ embeddings_count }}</div>
+        <div class="label">Embeddings in Index</div>
+      </div>
+    </div>
+    <div class="card stat-card">
+      <div class="card-icon-wrapper">
+        <span class="icon">🏷️</span>
+      </div>
+      <div class="card-content">
+        <div class="num">{{ labels_count }}</div>
+        <div class="label">Unique Labels</div>
+      </div>
+    </div>
+    <div class="card stat-card">
+      <div class="card-icon-wrapper">
+        <span class="icon">📊</span>
+      </div>
+      <div class="card-content">
+        <div class="num">{{ logs_count }}</div>
+        <div class="label">Activity Logs</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="features-section">
+  <h2 class="section-title">Core Features</h2>
+  <div class="features">
+    <div class="feature-card">
+      <div class="feature-image">
+        <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?w=400&h=300&fit=crop" 
+             alt="Register Person"
+             onerror="this.style.display='none'">
+        <div class="feature-icon-overlay">➕</div>
+      </div>
+      <div class="feature-content">
+        <h3>Register New Person</h3>
+        <p>Add new individuals to the system by uploading photos or using your webcam. The system automatically generates embeddings using ArcFace and stores them in the FAISS index for fast similarity search.</p>
+        <a href="/register"><button class="btn-outline" style="margin-top: 15px; width: 100%;">Go to Registration →</button></a>
+      </div>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-image">
+        <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=300&fit=crop" 
+             alt="Recognize Faces"
+             onerror="this.style.display='none'">
+        <div class="feature-icon-overlay">🔍</div>
+      </div>
+      <div class="feature-content">
+        <h3>Recognize Faces</h3>
+        <p>Identify registered persons from uploaded images, live webcam feed, or video files. Real-time face detection using YOLO and instant recognition with FAISS similarity matching.</p>
+        <a href="/recognize"><button class="btn-outline" style="margin-top: 15px; width: 100%;">Start Recognition →</button></a>
+      </div>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-image">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop" 
+             alt="Activity Logs"
+             onerror="this.style.display='none'">
+        <div class="feature-icon-overlay">📋</div>
+      </div>
+      <div class="feature-content">
+        <h3>View Activity Logs</h3>
+        <p>Monitor all recognition activities with detailed logs showing entry and exit times for each person across different cameras. Track movement patterns and analyze visitor behavior.</p>
+        <a href="/logs"><button class="btn-outline" style="margin-top: 15px; width: 100%;">View Logs →</button></a>
+      </div>
+    </div>
+    
+    <div class="feature-card">
+      <div class="feature-image">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop" 
+             alt="Movement Tracking"
+             onerror="this.style.display='none'">
+        <div class="feature-icon-overlay">🗺️</div>
+      </div>
+      <div class="feature-content">
+        <h3>Track Movement Path</h3>
+        <p>Visualize the movement sequence of any registered person. See which cameras they passed through and the order of their movement through the facility with detailed path visualization.</p>
+        <a href="/path"><button class="btn-outline" style="margin-top: 15px; width: 100%;">Track Path →</button></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="technology-section">
+  <div class="info-box tech-box">
+    <div class="tech-header">
+      <h4>📚 Technology Stack</h4>
+      <p>This AI-powered facial recognition system combines state-of-the-art technologies:</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <div class="tech-icon">🎯</div>
+        <strong>YOLO Face Detection</strong>
+        <span>Fast and accurate face detection in real-time</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">🧠</div>
+        <strong>ArcFace Embeddings</strong>
+        <span>High-quality facial feature extraction</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">⚡</div>
+        <strong>FAISS Index</strong>
+        <span>Efficient similarity search for instant recognition</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">📹</div>
+        <strong>Multi-Camera Support</strong>
+        <span>Track individuals across multiple camera feeds</span>
+      </div>
+      <div class="tech-item">
+        <div class="tech-icon">📝</div>
+        <strong>Activity Logging</strong>
+        <span>Complete audit trail of all recognitions</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if registered_count == 0 %}
+<div class="notice info get-started">
+  <div class="notice-icon">🚀</div>
+  <div class="notice-content">
+    <strong>Getting Started</strong>
+    <p>No persons registered yet. Start by registering a new person using the "Register" menu option or click the button above.</p>
+    <a href="/register"><button class="btn-primary" style="margin-top: 10px;">Register Your First Person</button></a>
+  </div>
+</div>
+{% endif %}
+
+{% endblock %}
